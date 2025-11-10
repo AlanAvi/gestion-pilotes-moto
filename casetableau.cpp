@@ -6,33 +6,28 @@
 #include <QPalette>
 #include <QDateTime>
 
-CaseTableau::CaseTableau(const QDateTime &entree, QWidget *parent)
-    : QWidget(parent), ui(new Ui::CaseTableau), entree(entree) // Affectation de entree
+CaseTableau::CaseTableau(const QDateTime &entree, const QString &nomPilote, QWidget *parent)
+    : QWidget(parent), ui(new Ui::CaseTableau), entree(entree)
 {
     ui->setupUi(this);
 
-    // Initialiser le layout
-    QVBoxLayout *layout = new QVBoxLayout(this);
-
-    // Convertir l'heure d'entrée en texte
-    QString entreeStr = "Entrée en piste à " + entree.toString("hh:mm");
+    QString entreeStr = nomPilote + " - Entrée à " + entree.toString("hh:mm");
     ui->label_entree->setText(entreeStr);
     ui->label_entree->setAlignment(Qt::AlignLeft | Qt::AlignTop);
-    layout->addWidget(ui->label_entree);
 
-    // Ajouter un espace entre les labels
+    QVBoxLayout *layout = new QVBoxLayout(this);
+    layout->addWidget(ui->label_entree);
     layout->addSpacerItem(new QSpacerItem(20, 40, QSizePolicy::Minimum, QSizePolicy::Expanding));
 
-    // Calculer l'heure de sortie
-    QDateTime sortie = entree.addSecs(30 * 60);  // Sortie dans 30 minutes
-    QString sortieStr = "Sortie de piste prévue à " + sortie.toString("hh:mm");
+    QDateTime sortie = entree.addSecs(30 * 60);
+    QString sortieStr = "Sortie prévue à " + sortie.toString("hh:mm");
     ui->label_sortie->setText(sortieStr);
     ui->label_sortie->setAlignment(Qt::AlignLeft | Qt::AlignBottom);
     layout->addWidget(ui->label_sortie);
 
     setLayout(layout);
 
-    updateBackgroundColor();  // Met à jour la couleur dès l'initialisation
+    updateBackgroundColor();
 }
 
 

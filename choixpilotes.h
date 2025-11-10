@@ -7,7 +7,7 @@ namespace Ui {
 class ChoixPilotes;
 }
 
-class ChoixPilotes : public QDialog  // Hériter de QDialog
+class ChoixPilotes : public QDialog
 {
     Q_OBJECT
 
@@ -16,10 +16,10 @@ public:
     ~ChoixPilotes();
 
 private slots:
-    void topDepart();  // Déclarez ici la méthode topDepart()
+    void topDepart();
 
 private:
     Ui::ChoixPilotes *ui;
 };
 
-#endif // CHOIXPILOTES_H
+#endif

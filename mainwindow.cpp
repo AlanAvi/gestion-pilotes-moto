@@ -33,27 +33,26 @@ MainWindow::MainWindow(const QStringList &stringList, const QDateTime &startTime
     QWidget *gridWidget = new QWidget(scrollArea);
     QGridLayout *gridContentLayout = new QGridLayout(gridWidget);
 
-    QDateTime currentTime = startTime.isValid() ? startTime : QDateTime(QDate(0, 1, 1), QTime(0, 0));
-    int piloteIndex = 0;
-    int totalPilotes = stringList.size();
-
     QList<CaseTableau*> caseList;
+    int totalPilotes = stringList.size();
+    int piloteIndex = 0;
+    QDateTime currentTime = startTime.isValid() ? startTime : QDateTime(QDate::currentDate(), QTime(0,0));
 
     for (int col = 0; col < 6; ++col) {
         for (int row = 0; row < 8; ++row) {
-            // Création des QDateTime pour l'entrée et la sortie
-            QDateTime entree = currentTime;
-
-            // Crée un CaseTableau en passant directement les QDateTime
-            CaseTableau *tableCell = new CaseTableau(entree, this);
+            QString pilote = stringList[piloteIndex].toUpper(); // récupère le pilote courant
+            CaseTableau *tableCell = new CaseTableau(currentTime, pilote, this); // passe le nom du pilote
             gridContentLayout->addWidget(tableCell, row, col);
             caseList.append(tableCell);
 
+            // Passe au pilote suivant
             piloteIndex = (piloteIndex + 1) % totalPilotes;
-            currentTime = currentTime.addSecs(30 * 60); // Incrémente de 30 minutes
+
+            // Incrémente le temps de 30 minutes
+            currentTime = currentTime.addSecs(30 * 60);
         }
     }
-
+    
     scrollArea->setWidget(gridWidget);
     gridLayout->addWidget(scrollArea, 0, 0);
 

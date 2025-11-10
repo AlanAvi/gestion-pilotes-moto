@@ -13,14 +13,14 @@ class CaseTableau : public QWidget
     Q_OBJECT
 
 public:
-    explicit CaseTableau(const QDateTime &entree, QWidget *parent = nullptr);
+    explicit CaseTableau(const QDateTime &entree, const QString &nomPilote, QWidget *parent = nullptr);
     ~CaseTableau();
+
     void updateBackgroundColor();
 
 private:
     Ui::CaseTableau *ui;
     QDateTime entree;
-
 };
 
 #endif // CASETABLEAU_H
